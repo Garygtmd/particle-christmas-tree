@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>李果果的圣诞树</title>
+    <meta name="description" content="用手势和照片点亮的 3D 粒子圣诞树，基于 Three.js 与 MediaPipe。">
+    <meta name="theme-color" content="#050d1a">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="李果果的圣诞树">
+    <meta property="og:description" content="挥挥手就能让这棵粒子圣诞树炸裂成星云，还能把你的照片挂上去。Three.js + MediaPipe，纯前端。">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="stylesheet" href="css/style.css?v=load11">
+</head>
+<body data-page="tree">
+
+    <div id="loader">
+        <div class="spinner"></div>
+        <div class="loader-text">正在准备音乐</div>
+        <div class="loader-bar" aria-hidden="true"><div class="loader-bar-fill" id="loader-bar-fill"></div></div>
+    </div>
+    <!-- 模块脚本失败时也要关掉转圈。这段不依赖 importmap。 -->
+    <script>
+        setTimeout(function () {
+            if (window.__treeBootStarted) return;
+            var loader = document.getElementById('loader');
+            if (!loader) return;
+            loader.style.opacity = '0';
+            loader.style.pointerEvents = 'none';
+            setTimeout(function () {
+                if (loader.parentNode) loader.parentNode.removeChild(loader);
+            }, 800);
+        }, 20000);
+    </script>
+
+    <div id="canvas-container"></div>
+
+    <div id="ui-layer">
+        <h1>Merry Christmas</h1>
+        <audio id="sample-music" loop preload="auto"></audio>
+    </div>
+
+    <div id="webcam-wrapper" hidden>
+        <video id="webcam" autoplay playsinline muted></video>
+        <button id="webcam-hide" type="button">隐藏</button>
+        <div id="debug-info">—</div>
+        <div id="status-info">手势准备中</div>
+    </div>
+    <button id="gesture-start" type="button" hidden>开启手势</button>
+    <button id="webcam-show" type="button" hidden>显示手势</button>
+
+    <!-- 首次进入的引导：点开始后才申请摄像头、显示手势区并播放音乐 -->
+    <div id="onboarding" hidden>
+        <div class="onboarding-card">
+            <h2>用手势控制这棵树</h2>
+            <ul class="gesture-list">
+                <li>
+                    <span class="gesture-emoji">✊</span>
+                    <strong>握拳</strong>
+                    <span>粒子聚合成圣诞树</span>
+                </li>
+                <li>
+                    <span class="gesture-emoji">🖐️</span>
+                    <strong>张开手掌</strong>
+                    <span>散成星云，移动手掌转动视角</span>
+                </li>
+                <li>
+                    <span class="gesture-emoji">👌</span>
+                    <strong>捏合手指</strong>
+                    <span>把靠近画面中间的照片放大到眼前</span>
+                </li>
+            </ul>
+            <p class="onboarding-note">
+                点「开始」后会申请摄像头、显示手势预览，并播放音乐。<br>
+                没有摄像头或看不到手时，点击照片也能放大查看。<br>
+                拖拽旋转、滚轮缩放仍然可用。
+            </p>
+            <button class="upload-btn onboarding-start" id="onboarding-close" type="button" disabled>音乐准备中</button>
+        </div>
+    </div>
+
+    <script src="js/boot.js?v=load11"></script>
+</body>
+</html>

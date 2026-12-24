@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>这一页被小猫吃掉了</title>
+    <meta name="theme-color" content="#050d1a">
+    <meta name="robots" content="noindex">
+    <script>
+        (function () {
+            var root = '/';
+            if (location.hostname.slice(-10) === '.github.io') {
+                var first = location.pathname.split('/').filter(Boolean)[0];
+                if (first) root = '/' + first + '/';
+            }
+            document.write('<base href="' + root + '">');
+        })();
+    </script>
+    <link rel="stylesheet" href="css/missing.css">
+</head>
+<body>
+    <main class="missing">
+        <img id="guoguo" class="guoguo" src="cat-img/default.png" alt="果果坐着">
+        <h1>这一页被小猫吃掉了</h1>
+        <p>地址不对，或者这一页已经不在了。</p>
+    </main>
+    <script src="js/missing.js"></script>
+</body>
+</html>
